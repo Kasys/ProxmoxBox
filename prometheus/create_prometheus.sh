@@ -77,7 +77,8 @@ EOF
 # Put config files
 pct push $CTID "$SCRIPT_DIR/prometheus.yml" "/etc/prometheus/prometheus.yml"
 
-pct exec $CTID -- bash <<'EOF'
+pct exec $CTID -- bash <<'EOF'#
+systemctl restart prometheus
 systemctl start prometheus
 
 apt install -y prometheus-snmp-exporter
