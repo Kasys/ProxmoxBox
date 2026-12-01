@@ -4,6 +4,6 @@ datasources:
   - name: Prometheus
     type: prometheus
     access: proxy
-    url: http://192.168.213.61:9090
+    url: http://192.168.213.{{PROMETHEUS_IP}}:9090
     isDefault: true
     editable: true

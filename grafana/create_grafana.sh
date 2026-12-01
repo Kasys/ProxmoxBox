@@ -85,9 +85,15 @@ pct exec "$CTID" -- mkdir -p /etc/grafana/provisioning/dashboards
 pct exec "$CTID" -- mkdir -p /var/lib/grafana/dashboards
 
 # Push datasource configuration
-pct push "$CTID" \
+sed "s/{{PROMETHEUS_IP}}/$((${ID:-0} * 2 + 61))/g" \
     "$SCRIPT_DIR/provisioning/datasources/prometheus.yml" \
-    "/etc/grafana/provisioning/datasources/prometheus.yml"
+    > /tmp/prometheus.yml
+
+pct push "$CTID" \
+    /tmp/prometheus.yml \
+    /etc/grafana/provisioning/datasources/prometheus.yml
+
+rm /tmp/prometheus.yml
 
 # Push dashboard provider configuration
 pct push "$CTID" \
