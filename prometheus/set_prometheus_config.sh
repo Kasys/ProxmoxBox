@@ -1,4 +1,4 @@
-CTID=102
+CTID="$((${ID:-0} * 2 + 102))"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
