@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Configuration
 CTID=102
 HOSTNAME=prometheus
-IP=192.168.213.61/24
+IP="192.168.213.$((${IP:-60} + 1))/24"
 GATEWAY=192.168.213.254
 BRIDGE=vmbr0
 PASSWORD=${PASSWORD:?Set PASSWORD environment variable}

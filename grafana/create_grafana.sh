@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Configuration
 CTID=101
 HOSTNAME=grafana
-IP=192.168.213.60/24
+IP="192.168.213.${IP:-60}/24"
 GATEWAY=192.168.213.254
 BRIDGE=vmbr0
 PASSWORD=${PASSWORD:?Set PASSWORD environment variable}
